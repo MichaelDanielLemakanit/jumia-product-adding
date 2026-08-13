@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jumia Vendor AI Automation Hub</title>
+    <!-- Tailwind CSS CDN for instant modern layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="bg-gray-100 font-sans min-h-screen flex flex-col md:flex-row">
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-full md:w-64 bg-slate-900 text-white flex-shrink-0">
+        <div class="p-6 text-xl font-bold border-b border-slate-800 flex items-center space-x-2">
+            <span class="text-orange-500">Jumia</span><span>AI Manager</span>
+        </div>
+        <nav class="p-4 space-y-2">
+            <a href="/" class="block px-4 py-3 rounded-lg hover:bg-slate-800 transition font-medium">📊 Dashboard</a>
+            <a href="/add-product" class="block px-4 py-3 rounded-lg hover:bg-slate-800 transition font-medium">✨ AI Product Creator</a>
+            <a href="/inventory" class="block px-4 py-3 rounded-lg hover:bg-slate-800 transition font-medium">📦 Inventory & Stock Alerts</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="flex-1 p-6 md:p-10 overflow-y-auto">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

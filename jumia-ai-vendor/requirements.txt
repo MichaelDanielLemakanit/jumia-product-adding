@@ -1,0 +1,10 @@
+flask
+Flask-SQLAlchemy
+Flask-Migrate
+psycopg2-binary
+cloudinary
+gunicorn
+openai
+requests
+python-dotenv
+Pillow>=10.4.0

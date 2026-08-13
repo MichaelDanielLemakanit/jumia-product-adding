@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold text-gray-800">All Products & Stock Status</h1>
+        <a href="/add-product" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg font-medium text-sm">+ Add Product</a>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-gray-50 text-gray-600 text-xs uppercase tracking-wider border-b">
+                    <th class="p-4">Item</th>
+                    <th class="p-4">SKU</th>
+                    <th class="p-4">Price</th>
+                    <th class="p-4">Stock Level</th>
+                    <th class="p-4">Stock Alert</th>
+                </tr>
+            </thead>
+            <tbody id="full-inventory-body" class="divide-y divide-gray-100 text-sm">
+                <tr><td colspan="5" class="p-4 text-center text-gray-400">Loading catalog...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/inventory.js') }}"></script>
+{% endblock %}

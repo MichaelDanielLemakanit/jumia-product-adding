@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <h1 class="text-3xl font-bold text-gray-800 mb-6">Store Health & Low-Stock Alerts</h1>
+
+    <!-- KPI Metric Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+            <p class="text-sm font-semibold text-gray-500">Low Stock Warning items</p>
+            <h2 id="low-stock-count" class="text-4xl font-extrabold text-red-600 mt-2">--</h2>
+            <p class="text-xs text-gray-400 mt-1">Requires immediate restocking (&le; 5 items left)</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+            <p class="text-sm font-semibold text-gray-500">Active Listed Products</p>
+            <h2 id="total-stock-count" class="text-4xl font-extrabold text-gray-800 mt-2">--</h2>
+            <p class="text-xs text-gray-400 mt-1">Synced with Jumia Vendor Center</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+            <p class="text-sm font-semibold text-gray-500">AI Automation Status</p>
+            <h2 class="text-2xl font-bold text-green-600 mt-2">Ready ✅</h2>
+            <p class="text-xs text-gray-400 mt-1">GPT-4o Vision API Active</p>
+        </div>
+    </div>
+
+    <!-- Critical Low Stock Alert Table -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+                ⚠️ Low Stock Items (Action Required)
+            </h3>
+            <a href="/inventory" class="text-sm text-blue-600 hover:underline">View All Inventory &rarr;</a>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-gray-50 text-gray-600 text-xs uppercase tracking-wider border-b">
+                        <th class="p-3">Product</th>
+                        <th class="p-3">SKU</th>
+                        <th class="p-3">Price</th>
+                        <th class="p-3">Units Remaining</th>
+                        <th class="p-3">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="low-stock-table-body" class="divide-y divide-gray-100 text-sm">
+                    <tr><td colspan="5" class="p-4 text-center text-gray-400">Loading stock data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/inventory.js') }}"></script>
+{% endblock %}
